@@ -3298,6 +3298,17 @@ section{
   function leave(){ running = false; }
   function check(e){ (e.currentSlide && e.currentSlide.contains(stage)) ? enter() : leave(); }
 
+  // 錄影用（slides/embed_p13_video.py）：停掉即時迴圈，依指定方位角畫一格，供逐格截圖合成 PPTX 內嵌影片
+  window.p13RenderAt = function(deg){
+    if (!app) app = build();
+    if (!app) return false;
+    running = false; app.size();
+    var a = deg * Math.PI / 180, R = 4.15, tg = app.controls.target;
+    app.camera.position.set(tg.x + R * Math.sin(a), tg.y + 0.04, tg.z + R * Math.cos(a));
+    app.camera.lookAt(tg); app.renderer.render(app.scene, app.camera);
+    return true;
+  };
+
   Reveal.on('ready', check);
   Reveal.on('slidechanged', check);
   Reveal.on('resize', function(){ if (app) app.size(); });

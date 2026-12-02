@@ -5,11 +5,14 @@
 
 ## ⏯️ 目前做到哪
 
-**2026-12-02（家用機 DESKTOP-LVSV9Q5）P13.1 改 3D 網格人體＋講稿改寫，PPTX v16 已匯**：
+**2026-12-02（家用機 DESKTOP-LVSV9Q5）P13.1 改 3D 網格人體＋講稿改寫，PPTX v16、v17（含旋轉影片）已匯**：
 - **P13.1 左圖改為可旋轉 3D 網格人體**（commit `d0667cd`）：`p13_1_3do_scan.jpg` 中間網格人形 → Hugging Face Space `tencent/Hunyuan3D-2`（只生形狀）→ Space 端減面 8,000 面 → `slides/models/p13_1_body.js`（base64 內嵌）；three.js 0.147 UMD 放 `slides/vendor/three/`（不用 ES module，file:// 會擋）。3:2 舞台與原圖同尺寸、WebGL 失敗顯示原插圖、只在本頁渲染、進頁從正面自轉。
 - **P13.1 講稿改寫**（`aside.notes` 與 `content/speaker-notes-1213.md` 同步）：新增 R² 的 Q&A 備忘（不是準確率、個人誤差看 RMSE、樣本差異大 R² 易偏高）。**移除「深度學習生成 DXA 影像，誤差約 5 公斤」**：`refs-3d-optical-imaging.md` T06 只有 R² 0.73，查無 5 公斤出處。
 - **PPTX v16 已匯（使用者指示提前匯，不等 12/6）**：67 頁、840 文字方塊、28.9 MB，OneDrive `台灣肥胖醫學會1213\台灣肥胖醫學會1213_AI在肥胖治療_潘湘如_v16_可編輯_20261202.pptx`。python-pptx 驗證第 18 張（P13.1）底圖為 3D 人體正面、備忘稿開頭【講稿】且無「5 公斤」。`build_pptx_editable.py` 匯出時隱藏「拖曳可旋轉」（`.stage3d .s3-hint`）。**未做：PowerPoint 縮圖逐頁檢查厚度底座**。v12–v15 仍在同資料夾。
 - 家用機匯出時伺服器在 port 8771（根目錄＝`slides/`），用 `SLIDES_URL=http://127.0.0.1:8771/index.html`。
+- **PPTX v17（同日）＝v16＋P13.1 旋轉影片**：使用者反映 PPTX 看不到 3D 旋轉（PPTX 是截圖）。新腳本 `slides/embed_p13_video.py` 逐格錄 360°（24 秒、30fps，`window.p13RenderAt(deg)` 錄影入口）→ MP4 → 嵌入 P13.1 舞台位置（最底層，標籤文字方塊在上），直接寫 `<p:timing>` 設進頁自動播放＋循環。OneDrive `台灣肥胖醫學會1213\台灣肥胖醫學會1213_AI在肥胖治療_潘湘如_v17_可編輯_3D動畫_20261202.pptx`（33.1 MB）。**PowerPoint 放映實測第 18 張：3 秒內 3.4→6.6 秒，自動播放確認**；其他頁未重測。
+  - 踩坑：①PPTX 底圖是整個 1280×720 視窗截圖（含 Reveal 留白），影片位置要以視窗為基準，不是 `.slides`；②**不要讓 PowerPoint 存檔**——它把嵌入字型換成完整版（28.9→53.5 MB），所以自動播放改由 python 寫 XML，PowerPoint 只唯讀檢查；③家用機 PowerShell 的 PowerPoint COM 報 TYPE_E_CANTLOADLIBRARY，改用 python `win32com.client.dynamic`；④放映中 `View.Player()` 要給 shape **名稱**（P13Video），給 id 會找不到。
+  - 錄出的 `models/p13_1_rotate*.mp4/png`、`p13_1_pptx_check.png` 不進 git（每次重錄）。
 - 另開的 Obesity-lecture 腸泌素機轉影片 3D 試片（GLP-1 段 20.6 秒）在 `video/mounjaro-moa/out/pilot3d/`，屬該 repo，不影響本專案。
 
 **2026-11-27（office 機）OpenEvidence 三段回答核對＋P23.1／P38.5，全冊 67 頁，只改 HTML 母本**：
@@ -39,7 +42,7 @@
 - `slides/index.html` 53 處文案修正（不是A而是B、「價值不在A而在B」、破折號、問句標題、「三步驟框架」「共同軌跡」數字框架、「必答題」「生態系」「缺一不可」口號）；講稿 md 3 處（「重點是：」、「不只靠畫面——」）。替換腳本與逐條清單：Obesity-lecture repo `slides/shots/audit-1213-v15-AI腔清單.md`
 - **保留未改**：P50 結語引言框（標註 Dr. Abraham Verghese，改寫會變成誤引）與 Q&A 頁「AI 提供地圖，醫師擔任嚮導」，待使用者決定
 - 厚度底座：CSS `box-shadow: 0 10px 0`（淡底卡＝--sec 33% 混白，key-box＝--sec 壓黑 35%），套 col-box／adv-card／stat-card／flow-step／key-box；P13.2、P50.2 底部 caveat margin 加到 .85em 避免壓字。1280×720 全頁檢查無壓字、標題皆單行
-- ➡️ 下一步：12/6 使用者參觀南港展覽館 AI 醫療科技展，帶回新資訊後加進 HTML → `build_fonts.py` → 1280×720 實測 → 匯 PPTX（v16 已於 12/2 提前匯出，之後用 v17；匯完用 PowerPoint 縮圖檢查底座）；P50 引言框／Q&A 句要不要換，問使用者
+- ➡️ 下一步：12/6 使用者參觀南港展覽館 AI 醫療科技展，帶回新資訊後加進 HTML → `build_fonts.py` → 1280×720 實測 → 匯 PPTX（v16、v17 已於 12/2 提前匯出，之後用 v18，記得跑 `embed_p13_video.py`；匯完用 PowerPoint 縮圖檢查底座）；P50 引言框／Q&A 句要不要換，問使用者
 - **使用者指示：先只完成 HTML**。12/6 南港展覽館 AI 醫療科技展後會加入新資訊，之後再匯 PPTX。11/20 試匯的 v16 已依使用者指示刪除（移至資源回收筒），**下次匯出仍用 v16 編號**
 
 **2026-11-04（醫院機 X108521）新增 P11.1／P11.2：AI 運動，全冊 63 頁，PPTX v15 已匯**：
@@ -92,15 +95,16 @@
 ## 🚦 目前狀態
 
 - **HTML 簡報 67 頁（12/13 場版，11-26 加 P6.1／P8.1、11-27 加 P23.1／P38.5）**：可運行、離線可播；新頁皆實測（1280×720 截圖、孤字 0、<16px 0；P44.1 圖底約佔高 0.90 壓線）。
-- **PPTX v16 可編輯版（2026-12-02）＝12/13 場現行版**（v12–v15 為較早版本）；9/20 場的 v8 在 OneDrive `肥胖醫學會南區研討會\`。
+- **PPTX v17 可編輯版＋3D 動畫（2026-12-02）＝12/13 場現行版**（v16 為同日無影片版；v12–v15 為較早版本）；9/20 場的 v8 在 OneDrive `肥胖醫學會南區研討會\`。
 - `slides/spec.yaml` 未同步 12/13 版（使用者表示 12/13 時長不重要，不必配速）。
 - 本機預覽：伺服器 port 8770 於 repo 根目錄，網址 `/slides/index.html`（office 機由 Obesity-lecture 的 launch.json `ai-talk-slides` 啟動）。
 
 ## ➡️ 下一步
 
 1. 12/13 場名全稱／時長待使用者補（封面目前寫「2026 年台灣肥胖醫學會學術研討會｜2026 年 12 月 13 日」）。P11.1 的 alive 雜誌卷期也待使用者補。
-2. 使用者若再逐頁指正：事實類先回原始文獻／報告核對；改完 `cd slides && python build_fonts.py` → 實測 → 重匯 PPTX（**v17 起跳**；12/6 南港 AI 醫療展的新資訊加入後也是 v17）：
-   `cd slides && python build_pptx_editable.py "<OneDrive>\台灣肥胖醫學會1213\..._v17_可編輯_<日期>.pptx"`（8770 要開著）。
+2. 使用者若再逐頁指正：事實類先回原始文獻／報告核對；改完 `cd slides && python build_fonts.py` → 實測 → 重匯 PPTX（**v18 起跳**；12/6 南港 AI 醫療展的新資訊加入後也是 v18）。兩步，**第二步別漏，否則 P13.1 又變靜止**（8770 要開著；家用機若用 8771，兩步都設 `SLIDES_URL`）：
+   `cd slides && python build_pptx_editable.py <暫存>\raw.pptx`
+   `python embed_p13_video.py <暫存>\raw.pptx "<OneDrive>\台灣肥胖醫學會1213\..._v18_可編輯_<日期>.pptx"`（約 2 分鐘，需 PowerPoint 做唯讀檢查）。
 3. 在別台電腦確認 OneDrive `台灣肥胖醫學會1213\` 有 v10（office 機 OneDrive.exe 常沒在跑，本輪已手動啟動）。
 4. **OpenEvidence 補缺口（使用者自己查、Agent 核對）**：結果貼回，再用 PubMed 逐篇查 PMID 做文獻卡。
    - Q1（補 P14）：peer-reviewed evidence for LLM-based or agentic AI systems in obesity/weight management care, 2024–2026, with design, n, outcomes

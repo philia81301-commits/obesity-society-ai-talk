@@ -32,3 +32,8 @@ slides/shots/
 __pycache__/
 slides/shots_editable/
 slides/fonts/embed/
+
+# embed_p13_video.py 每次重錄的 P13.1 旋轉影片與檢查圖（約 4 MB，可重新產生）
+slides/models/p13_1_rotate.mp4
+slides/models/p13_1_rotate_poster.png
+slides/models/p13_1_pptx_check.png
