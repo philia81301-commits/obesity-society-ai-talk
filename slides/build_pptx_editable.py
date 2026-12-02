@@ -331,6 +331,8 @@ def render(only: set[int] | None = None) -> list[dict]:
         page.wait_for_function("typeof Reveal !== 'undefined' && Reveal.isReady()")
         page.add_style_tag(content="""
             .reveal .controls, .reveal .progress { display:none !important; }
+            /* P13.1 3D 舞台：PPTX 是靜態截圖，「拖曳可旋轉」不適用（2026-12-02） */
+            .stage3d .s3-hint { display:none !important; }
             .pptx-hide, .pptx-hide * {
               color: transparent !important;
               -webkit-text-fill-color: transparent !important;

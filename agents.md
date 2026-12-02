@@ -58,6 +58,8 @@
       文獻卡 `reference/refs-1213-ai-evidence-verified.md`，GLP-1 停藥另存 `refs-glp1-discontinuation-verified.md`（本場不用）。
       11-27 OpenEvidence 三段回答（使用者手動查詢）逐篇 PMID 核對，新增 P23.1（聊天機器人共病個案正確率）／P38.5（AI 草擬病人訊息的工作量），舊頁 37 處去 AI 腔，**67 頁**，仍只改 HTML 母本；同日 Q4–Q6（數位＋GLP-1、東亞族群 ML、AI 選藥）核對後補 P6.1／P11／P12，不增頁。
       11-20 去 AI 腔（HTML 53 處＋講稿 3 處）與卡片厚度底座 CSS，**只改 HTML 母本，PPTX 等 12/6 南港 AI 醫療科技展新資訊加入後再匯 v16**；P50 Verghese 引言與 Q&A「地圖／嚮導」句保留待定。
+      12-02 P13.1 左圖改為可旋轉 3D 網格人體（Hunyuan3D-2 生成、three.js 0.147 UMD、`slides/models/`＋`slides/vendor/three/`），講稿改寫加 R² Q&A；
+      **使用者指示提前匯出 PPTX v16**（67 頁、28.9 MB，OneDrive `台灣肥胖醫學會1213`），12/6 後再改則匯 v17。
 
 ## 補充輪次（階段七結案後的逐頁校對）
 - **2026-09-09（家用機）語句與版面校對輪**：全簡報去誇大／去口語（專業醫師口吻）、
