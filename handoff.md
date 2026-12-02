@@ -188,8 +188,8 @@
 
 ## 🕐 最後更新
 
-- 時間：2026-11-27（office 帳號，OpenEvidence 三段核對＋P23.1／P38.5＋舊頁去 AI 腔，67 頁，只改 HTML）
-- 更新者：Claude Code（Opus 5.5）@ X108521
-- Git push：✅ 已推（`5c3c9b9` Q4–Q6 追加）
-- L3 Obsidian：已補（2026-11-27 收工，含 Q4–Q6）
+- 時間：2026-12-02（家用機，P13.1 3D 網格人體＋講稿改寫，PPTX v16、v17（含旋轉影片）已匯）
+- 更新者：Claude Code（Opus 5.5）@ DESKTOP-LVSV9Q5
+- Git push：待推
+- L3 Obsidian：已補（2026-12-02 收工）
 - 前一筆：2026-11-26 @ X108521 · ✅ 已推（`b441c8b`＋`e0f50bd`）
