@@ -439,6 +439,20 @@ section{
 .vstat .vs-num{ font-family: var(--font-body); font-weight:900; font-size:1.0em; color: var(--sec); line-height:1; }
 .vstat .vs-label{ font-size:.36em; color: var(--text-2); line-height:1.55; }
 .vstat .vs-label b{ color: var(--text); }
+
+/* --- P13.1 左側 3D 網格人體（2026-12-02）---
+   比例固定 3:2，與原插圖同尺寸，版面不位移；WebGL 起不來時保留原插圖（.ready 才隱藏） */
+.stage3d{ position:relative; aspect-ratio:3/2; border:1px solid var(--sec-soft); border-radius:3px; overflow:hidden;
+  background:radial-gradient(ellipse at 50% 55%, #FBFAF6 0%, var(--bg-alt) 70%); cursor:grab; }
+.stage3d:active{ cursor:grabbing; }
+.stage3d > img{ display:block; width:100%; height:auto; }
+.stage3d canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+.stage3d.ready > img{ visibility:hidden; }
+.stage3d .s3-tag, .stage3d .s3-hint{ position:absolute; font-size:16px; line-height:1.4; pointer-events:none; display:none; }
+.stage3d.ready .s3-tag, .stage3d.ready .s3-hint{ display:block; }
+.stage3d .s3-tag{ right:10px; top:8px; color:var(--sec); font-weight:700; background:rgba(255,255,255,.85);
+  padding:2px 10px; border-radius:12px; border:1px solid var(--sec-soft); }
+.stage3d .s3-hint{ left:10px; bottom:8px; color:var(--text-2); }
 .vstat .vs-label .vs-head{ font-size:1.12em; color: var(--sec); }
 
 /* --- 兩數對比（A vs B）：把埋在句子裡的對照數字拉成視覺 --- */
@@ -1421,8 +1435,14 @@ section{
   <!-- 2026-10-27 改版：左圖右數字。插圖 gpt-image-2 high（--edit 自 low 版第 2 張），內臟脂肪畫成包覆器官的橘色脂肪；
        原兩條重點（姿勢標準化、深度學習生成 DXA 影像）移入講稿 -->
   <div style="display:grid; grid-template-columns:47% 1fr; gap:28px; align-items:center; margin-top:.25em;">
-    <img src="images/p13_1_3do_scan.jpg" alt="受測者站在相機環繞的掃描架上，轉成 3D 網格人形，再推估脂肪、肌肉與內臟脂肪"
-         style="display:block; width:100%; height:auto; border:1px solid var(--sec-soft); border-radius:3px;" />
+    <!-- 2026-12-02 改為可旋轉 3D 網格人體：p13_1_3do_scan.jpg 中間的網格人形 → Hunyuan3D-2（HF Space，只生形狀）
+         → 伺服器端減面 8,000 面 → models/p13_1_body.js（base64 內嵌，file:// 可播）；three.js 0.147 UMD 在 vendor/three/。
+         原插圖留在框內當備援：WebGL 失敗時照常顯示。渲染只在本頁為目前頁時進行，進頁時從正面開始自轉。 -->
+    <div class="stage3d" id="p13-stage" role="img" aria-label="可旋轉的 3D 網格人體模型；備援為原插圖：受測者站在相機環繞的掃描架上，轉成 3D 網格人形，再推估脂肪、肌肉與內臟脂肪">
+      <img src="images/p13_1_3do_scan.jpg" alt="受測者站在相機環繞的掃描架上，轉成 3D 網格人形，再推估脂肪、肌肉與內臟脂肪" />
+      <div class="s3-tag">3D 網格模型</div>
+      <div class="s3-hint">拖曳可旋轉</div>
+    </div>
     <div class="vstat">
       <div class="vs-row" style="border-left-color:var(--pop); background:color-mix(in srgb, var(--pop) 9%, #fff);">
         <div class="vs-num" style="color:var(--pop);">0.94</div>
@@ -1443,12 +1463,19 @@ section{
   </div>
   <div class="cite">資料來源：Wong MC, et al. Obesity 2021;29:1835-47｜Leong LT, et al. Commun Med 2024;4:13.</div>
   <aside class="notes">
-    BMI 只看身高和體重，分不出脂肪和肌肉。3D 光學體型掃描是用多台相機拍下全身體型，建成 3D 模型，再推估體組成。
-    Shape Up! Adults 研究 472 人，和 DXA 對照：女性脂肪量 R² 0.94、去脂體重 0.92、內臟脂肪 0.79；男性分別是 0.91、0.95、0.77。
-    掃描時，軟體會先把每個人的模型重擺成同一個標準姿勢再分析，減少站姿不同造成的誤差。
-    另一個方向是用深度學習，直接從 3D 體型生成類似 DXA 的影像，但脂肪量誤差約 5 公斤，R² 0.73，目前還不夠精準。
-    體型本身帶有體組成的資訊，而且 3DO 不需要游離輻射，可以重複量測。
+    BMI 只看身高和體重，分不出一公斤是脂肪還是肌肉。只看體型，能不能推估體組成？
+    3D 光學體型掃描是用多台相機同時拍下全身，重建成像左邊這樣的 3D 網格模型。左邊轉動的是示意模型。分析前，軟體會先把每個人重擺成同一個標準姿勢，減少站姿不同造成的誤差。
+    Shape Up! Adults 研究分析了 472 人，每個人都同時做 3D 掃描和 DXA。女性脂肪量的 R² 是 0.94，去脂體重 0.92，內臟脂肪 0.79；男性分別是 0.91、0.95、0.77。
+    也就是說，每個人脂肪量的差異，九成以上可以從 3D 體型推估出來。內臟脂肪較低，因為它在腹腔內，體型只能間接反映。
+    體型本身帶有體組成的資訊，而且 3D 掃描不需要游離輻射，可以重複量測。下一頁看它能不能追蹤減重期間的變化。
+
+    【Q&amp;A 備忘：R² 是什麼】
+    R² 是決定係數（0 到 1）。每個人有兩個數字：3D 推估的脂肪量、DXA 實測的脂肪量。R² 0.94 表示 DXA 量到的個別差異，有 94% 能由 3D 推估值解釋。
+    一句話版：「R² 0.94 的意思是，3D 體型能掌握九成以上的個別脂肪量差異。它說明兩者高度相關，不代表每個人的誤差只有 6%。」
+    避開三個誤解：(1) 不是準確率 94%，也不是誤差 6%。(2) R² 高不代表個人誤差小，個人誤差要看 RMSE 或 Bland-Altman；本篇橫斷面 RMSE 未列入核對檔，被問到時不要自己報數字。(3) 受試者胖瘦差很多時，R² 本來就容易偏高，所以要搭配下一頁的變化量結果（女性脂肪量變化 R² 0.86、RMSE 1.98 kg）。
   </aside>
+  <!-- 2026-12-02 備忘稿改寫：原「深度學習生成 DXA 影像，脂肪量誤差約 5 公斤」一句移除——
+       refs-3d-optical-imaging.md T06 只記錄 R² 0.73，查無「5 公斤」出處；如要恢復，先回 Leong 2024 原文確認 -->
 </section>
 
 <section data-slide="13.2">
@@ -3191,6 +3218,90 @@ section{
   /* P22 的 clip-path 滑桿已於 2026-08-16 移除，改為整頁靜態對照。
      原因：對照內容過於結論式，拉開前後資訊量幾乎相同，揭露效果不成立。
      對應的 .viz-* CSS 一併刪除。 */
+</script>
+
+<!-- P13.1 3D 網格人體（2026-12-02）：UMD 版 three.js，file:// 可播；任何一步失敗都保留原插圖 -->
+<script src="vendor/three/three.min.js"></script>
+<script src="vendor/three/OrbitControls.js"></script>
+<script src="models/p13_1_body.js"></script>
+<script>
+(function(){
+  var stage = document.getElementById('p13-stage');
+  if (!stage) return;
+  var app = null, running = false;
+
+  function build(){
+    if (!window.THREE || !THREE.OrbitControls || !window.P13_BODY) return null;
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); }
+    catch (e) { return null; }                          // 沒有 WebGL：維持原插圖
+    stage.insertBefore(renderer.domElement, stage.firstChild.nextSibling);
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(28, 1.5, 0.1, 50);
+    camera.position.set(0, 0, 4.15);
+
+    function dec(b64, T){ var bin = atob(b64), u8 = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return new T(u8.buffer); }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(dec(P13_BODY.pos, Float32Array), 3));
+    geo.setIndex(new THREE.BufferAttribute(dec(P13_BODY.idx, Uint16Array), 1));
+    geo.computeVertexNormals();
+
+    // 實心淡米白底（遮住背面網格）＋墨綠網格線
+    scene.add(new THREE.Mesh(geo, new THREE.MeshLambertMaterial({
+      color:0xF3F1EA, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1 })));
+    scene.add(new THREE.LineSegments(new THREE.WireframeGeometry(geo),
+      new THREE.LineBasicMaterial({color:0x2D6A4F, transparent:true, opacity:0.38})));
+    // 掃描平台：橘色細圈，呼應原圖掃描架
+    var ring = new THREE.Mesh(new THREE.RingGeometry(0.52, 0.535, 96),
+      new THREE.MeshBasicMaterial({color:0xC8742A, side:THREE.DoubleSide, transparent:true, opacity:0.8}));
+    ring.rotation.x = -Math.PI/2; ring.position.y = -0.905; scene.add(ring);
+    var disc = new THREE.Mesh(new THREE.CircleGeometry(0.52, 96),
+      new THREE.MeshBasicMaterial({color:0x1B4332, transparent:true, opacity:0.06}));
+    disc.rotation.x = -Math.PI/2; disc.position.y = -0.906; scene.add(disc);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xD9D4C7, 0.9));
+    var key = new THREE.DirectionalLight(0xffffff, 0.55); key.position.set(2, 3, 4); scene.add(key);
+
+    var controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableZoom = false; controls.enablePan = false; controls.enableDamping = true;
+    controls.autoRotate = true; controls.autoRotateSpeed = 2.2;          // 約 27 秒一圈
+    controls.minPolarAngle = Math.PI*0.32; controls.maxPolarAngle = Math.PI*0.62;
+    controls.target.set(0, -0.04, 0); controls.update(); controls.saveState();
+    var t; // 拖曳時暫停自轉，放開 3 秒後恢復
+    controls.addEventListener('start', function(){ controls.autoRotate = false; clearTimeout(t); });
+    controls.addEventListener('end', function(){ t = setTimeout(function(){ controls.autoRotate = true; }, 3000); });
+
+    function size(){
+      var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+      // Reveal 以 transform 縮放投影片：畫布解析度跟著放大，投影機上線條才不會糊
+      var s = (window.Reveal && Reveal.getScale) ? Reveal.getScale() : 1;
+      renderer.setPixelRatio(Math.min((window.devicePixelRatio || 1) * Math.max(1, s), 3));
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    }
+    stage.classList.add('ready');
+    return {renderer:renderer, scene:scene, camera:camera, controls:controls, size:size};
+  }
+
+  function loop(){
+    if (!running) return;
+    app.controls.update(); app.renderer.render(app.scene, app.camera);
+    requestAnimationFrame(loop);
+  }
+  function enter(){
+    if (!app) app = build();
+    if (!app) return;
+    app.controls.reset(); app.controls.autoRotate = true;   // 每次進頁都從正面開始
+    app.size();
+    if (!running){ running = true; requestAnimationFrame(loop); }
+  }
+  function leave(){ running = false; }
+  function check(e){ (e.currentSlide && e.currentSlide.contains(stage)) ? enter() : leave(); }
+
+  Reveal.on('ready', check);
+  Reveal.on('slidechanged', check);
+  Reveal.on('resize', function(){ if (app) app.size(); });
+})();
 </script>
 
 <!-- ============================================================
