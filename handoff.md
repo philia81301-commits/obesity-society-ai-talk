@@ -5,6 +5,17 @@
 
 ## ⏯️ 目前做到哪
 
+**2026-12-07（office 機）南港 AI 醫療科技展濃縮成 P11.3，全冊 68 頁，PPTX v18＋講稿 DOCX 已匯**：
+- 來源：使用者 12/6 用手機版 Claude 做的 9 頁 Slides artifact「AI 運動處方輔助減重」（claude.ai artifact `572d281e-…`），依指示濃縮成一頁，接在 P11.2 後。
+- **P11.3「AI 運動處方目前做到居家引導與回傳完成度」**：左欄展場功能（動康 Youdon 居家運動處方、BenQ×凱圖 IQMR-AI 動作評估；TrendUp 與 P11.1 重複不放），右欄兩篇數位運動 RCT（註明 app 非 AI 專屬）。
+  PubMed 核對：Cui 2025 PMID 40822958（摘要 12 週／24 週自相矛盾，畫面不寫週數）、Bertoli 2025 DEMETRA PMID 41118643。手機版「BMI 各降 1.45」「每週 3.5 次」摘要查無，未採用。
+- 講稿加一段「動作庫可自建」（使用者觀點：廠商授權付費、計畫要可長可久），**只進講稿、不上畫面**（使用者指示）。
+- 1280×720 實測 P11.3 佔高 0.861、標題單行；字型重跑無缺字。
+- **PPTX v18**：68 頁、853 文字方塊，P13.1 影片在**第 19 張**（原第 18 張），34.5 MB，OneDrive `台灣肥胖醫學會1213\台灣肥胖醫學會1213_AI在肥胖治療_潘湘如_v18_可編輯_3D動畫_20261207.pptx`。PowerPoint 唯讀檢查影片 24000 ms、循環；**未做 PowerPoint 放映實測與縮圖逐頁檢查**。
+  本輪 preview 工具起不了 8770，改用 `SLIDES_URL=file:///C:/projects/obesity-society-ai-talk/slides/index.html` 匯出，兩支腳本都可用。
+- **講稿 DOCX**：同資料夾 `台灣肥胖醫學會1213_AI在肥胖治療_講稿_潘湘如_v18_20261207.docx`，依 HTML `aside.notes` 逐頁輸出（68 頁中 20 頁有講稿，其餘標「本頁無講稿」）。產生腳本在 session scratchpad，未入庫。
+- 下次重匯從 v19 起跳。
+
 **2026-12-02（家用機 DESKTOP-LVSV9Q5）P13.1 改 3D 網格人體＋講稿改寫，PPTX v16、v17（含旋轉影片）已匯**：
 - **P13.1 左圖改為可旋轉 3D 網格人體**（commit `d0667cd`）：`p13_1_3do_scan.jpg` 中間網格人形 → Hugging Face Space `tencent/Hunyuan3D-2`（只生形狀）→ Space 端減面 8,000 面 → `slides/models/p13_1_body.js`（base64 內嵌）；three.js 0.147 UMD 放 `slides/vendor/three/`（不用 ES module，file:// 會擋）。3:2 舞台與原圖同尺寸、WebGL 失敗顯示原插圖、只在本頁渲染、進頁從正面自轉。
 - **P13.1 講稿改寫**（`aside.notes` 與 `content/speaker-notes-1213.md` 同步）：新增 R² 的 Q&A 備忘（不是準確率、個人誤差看 RMSE、樣本差異大 R² 易偏高）。**移除「深度學習生成 DXA 影像，誤差約 5 公斤」**：`refs-3d-optical-imaging.md` T06 只有 R² 0.73，查無 5 公斤出處。
