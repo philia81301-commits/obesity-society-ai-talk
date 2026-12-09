@@ -61,6 +61,7 @@
       12-02 P13.1 左圖改為可旋轉 3D 網格人體（Hunyuan3D-2 生成、three.js 0.147 UMD、`slides/models/`＋`slides/vendor/three/`），講稿改寫加 R² Q&A；
       **使用者指示提前匯出 PPTX v16**（67 頁、28.9 MB，OneDrive `台灣肥胖醫學會1213`）；同日 **v17** 在 P13.1 嵌入 24 秒旋轉影片（進頁自動播放＋循環，33.1 MB，`slides/embed_p13_video.py`），**為現行版**。12/6 後再改則匯 v18，匯完要再跑 `embed_p13_video.py`。
       12-07 南港 AI 醫療科技展（使用者手機版 Claude 做的 9 頁 artifact）濃縮成 **P11.3**（居家運動處方＋數位運動 RCT，PubMed 核對），講稿加「動作庫可自建」；**68 頁，PPTX v18＋講稿 DOCX 已匯 OneDrive `台灣肥胖醫學會1213`，v18 為現行版**。
+      12-08 數發部王復中司長〈邁向可信任的數位健康生態系〉（GeneOnline 12/7 報導核對）濃縮成 **P47.1**（演講四點 × 減重門診對應表），**69 頁，PPTX v19＋講稿 DOCX 已匯，v19 為現行版**。
 
 ## 補充輪次（階段七結案後的逐頁校對）
 - **2026-09-09（家用機）語句與版面校對輪**：全簡報去誇大／去口語（專業醫師口吻）、
@@ -160,6 +161,7 @@ obesity-society-ai-talk/
     ├── pptx_fonts.py                  字型嵌入模組（fontTools 切靜態實例 → t2embed 產 EOT；
     │                                  2026-09-16 起優先 TTEmbedFontFromFileA 直接指定檔案，避開系統同名字型）
     ├── build_summary_docx.py          一頁 A4 演講摘要 DOCX（2026-09-13 產出，內容寫在檔內 CONTENT 區塊）
+    ├── build_summary_docx_1213.py     12/13 場一頁摘要（文章體，2026-11-24 前言改寫）
     ├── vendor/                        reveal.js 5.1.0 本地副本（reset.css／reveal.css／reveal.js）
     ├── fonts/                         Noto Sans/Serif TC 子集 woff2（*-VF.ttf 來源檔、embed/ 靜態快取不進 git）
     └── images/                        P1 封面底圖、P19／P21／P24 手繪底圖（已定案採用）
