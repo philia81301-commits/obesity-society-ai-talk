@@ -120,18 +120,18 @@
 
 ## 🚦 目前狀態
 
-- **HTML 簡報 69 頁（12/13 場版，11-26 加 P6.1／P8.1、11-27 加 P23.1／P38.5、12-07 加 P11.3、12-08 加 P47.1）**：可運行、離線可播；新頁皆實測（1280×720 截圖、孤字 0、<16px 0；P44.1 圖底約佔高 0.90 壓線）。
-- **PPTX v19 可編輯版＋3D 動畫（2026-12-08）＝12/13 場現行版**，同資料夾有講稿 DOCX v19（v18 為 12-07 版；v16／v17 為 12-02 版；v12–v15 為較早版本）；9/20 場的 v8 在 OneDrive `肥胖醫學會南區研討會\`。
+- **HTML 簡報 68 頁（12/13 場版，11-26 加 P6.1／P8.1、11-27 加 P23.1／P38.5、12-07 加 P11.3、12-08 加 P47.1、12-10 刪 P10 Noom）**：可運行、離線可播；新頁皆實測（1280×720 截圖、孤字 0、<16px 0；P44.1 圖底約佔高 0.90 壓線）。
+- **PPTX v20 可編輯版＋3D 動畫（2026-12-10）＝12/13 場現行版**，同資料夾有講稿 DOCX v20（v19 為 12-08 版；v18 為 12-07 版；v16／v17 為 12-02 版；v12–v15 為較早版本）；9/20 場的 v8 在 OneDrive `肥胖醫學會南區研討會\`。
 - `slides/spec.yaml` 未同步 12/13 版（使用者表示 12/13 時長不重要，不必配速）。
 - 本機預覽：伺服器 port 8770 於 repo 根目錄，網址 `/slides/index.html`（office 機由 Obesity-lecture 的 launch.json `ai-talk-slides` 啟動）。12-07 在 office 機從 `C:\` 開的 session 起不了 8770，改用 `SLIDES_URL=file:///…/slides/index.html` 匯出可行。
 
 ## ➡️ 下一步
 
-0. **上台前**：PowerPoint 開 v19 放映一次、逐頁看縮圖（P13.1 影片在第 19 張、P11.3 在第 16 張、P47.1 在第 62 張），本輪未做。
+0. **上台前**：PowerPoint 開 v20 放映一次、逐頁看縮圖（P13.1 影片在第 18 張、P11.3 在第 15 張、P47.1 在第 61 張），尚未做。
 1. 12/13 場名全稱／時長待使用者補（封面目前寫「2026 年台灣肥胖醫學會學術研討會｜2026 年 12 月 13 日」）。P11.1 的 alive 雜誌卷期也待使用者補。
-2. 使用者若再逐頁指正：事實類先回原始文獻／報告核對；改完 `cd slides && python build_fonts.py` → 實測 → 重匯 PPTX（**v20 起跳**）。兩步，**第二步別漏，否則 P13.1 又變靜止**（8770 要開著；家用機若用 8771，兩步都設 `SLIDES_URL`）：
+2. 使用者若再逐頁指正：事實類先回原始文獻／報告核對；改完 `cd slides && python build_fonts.py` → 實測 → 重匯 PPTX（**v21 起跳**）＋講稿 `python slides/build_notes_docx_1213.py v21 <輸出.docx>`。兩步，**第二步別漏，否則 P13.1 又變靜止**（8770 要開著；家用機若用 8771，兩步都設 `SLIDES_URL`）：
    `cd slides && python build_pptx_editable.py <暫存>\raw.pptx`
-   `python embed_p13_video.py <暫存>\raw.pptx "<OneDrive>\台灣肥胖醫學會1213\..._v20_可編輯_3D動畫_<日期>.pptx"`（約 2 分鐘，需 PowerPoint 做唯讀檢查）。
+   `python embed_p13_video.py <暫存>\raw.pptx "<OneDrive>\台灣肥胖醫學會1213\..._v21_可編輯_3D動畫_<日期>.pptx"`（約 2 分鐘，需 PowerPoint 做唯讀檢查）。
 3. 在別台電腦確認 OneDrive `台灣肥胖醫學會1213\` 有 v10（office 機 OneDrive.exe 常沒在跑，本輪已手動啟動）。
 4. **OpenEvidence 補缺口（使用者自己查、Agent 核對）**：結果貼回，再用 PubMed 逐篇查 PMID 做文獻卡。
    - Q1（補 P14）：peer-reviewed evidence for LLM-based or agentic AI systems in obesity/weight management care, 2024–2026, with design, n, outcomes
@@ -215,8 +215,8 @@
 
 ## 🕐 最後更新
 
-- 時間：2026-12-08（office 機，P47.1 數發部王復中司長演講、PPTX v19＋講稿 DOCX 已匯）
+- 時間：2026-12-10（office 機，刪 P10 Noom、PPTX v20＋講稿 DOCX v20 已匯、講稿腳本入庫）
 - 更新者：Claude Code（Opus 5.5）@ X108521
-- Git push：✅ 已推（`80521e4`）
-- L3 Obsidian：已補（2026-12-08 收工）
-- 前一筆：2026-12-07 @ X108521 · ✅ 已推（`ec548e9`）
+- Git push：待推
+- L3 Obsidian：已補（2026-12-10 收工）
+- 前一筆：2026-12-08 @ X108521 · ✅ 已推（`80521e4`）
